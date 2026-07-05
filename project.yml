@@ -1,0 +1,40 @@
+name: Murmur
+options:
+  bundleIdPrefix: com.murmur
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "5TPNXNTCZJ"
+    CODE_SIGN_STYLE: Automatic
+    # Approachable Concurrency: MainActor-by-default + nonisolated-nonsending.
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+
+targets:
+  Murmur:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Murmur
+      # App icon: copied into Contents/Resources, referenced via
+      # CFBundleIconFile in Info.plist. Regenerate with `make icon`.
+      - path: Support/Murmur.icns
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ohubin.murmur
+        INFOPLIST_FILE: Support/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/Murmur.entitlements
+        # Menu-bar agent: no Dock icon, no main window.
+        LSUIElement: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        # App Sandbox is left off: a global CGEventTap + synthetic paste into
+        # other apps can't work under the sandbox. This is a personal tool.
+        ENABLE_APP_SANDBOX: NO
+        # Reuse the hand-written plist rather than letting XcodeGen generate one.
+        GENERATE_INFOPLIST_FILE: NO

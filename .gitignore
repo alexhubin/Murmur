@@ -1,0 +1,9 @@
+.env
+.build/
+build/
+.DS_Store
+.swiftpm/
+
+# XcodeGen regenerates the project from project.yml, so don't track it
+*.xcodeproj
+DerivedData/
